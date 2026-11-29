@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* 🎨 1. Light Mode Color Palette */
+:root {
+  color-scheme: light;
+  --background: #F5F3EE; /* Cloud Ivory — Main background */
+  --surface: #F5F3EE; /* Cloud Ivory — Cards & containers in light mode */
+  --thirdary: #ECE8DF; /* Subtle warm ivory tint */
+  --primary: #253F46; /* Deep Teal */
+  --accent: #B97878; /* Dusty Rose */
+  --secondary-accent: #829181; /* Soft Sage */
+  --text-primary: #343B40; /* Charcoal — Body text & headings */
+  --text-secondary: #525B61; /* Readable secondary charcoal */
+  --border-color: #D9D5CC; /* Stone — Dividers & borders */
+  --button-hover: #E6E2D8;
+  --neon-color: #253F46;
+  --button-hero: #253F46;
+  --button-hero-hover: #1C3137;
+  --quick-stats-bg: #F5F3EE;
+  --bg-project-card: #F5F3EE;
+  --text-project-card: #F5F3EE;
+}
+
+/* 🌙 2. Dark Mode Color Palette */
+.dark {
+  color-scheme: dark;
+  --background: #1A1A1A; /* Deep Charcoal — Primary background */
+  --surface: #2A2A2A; /* Elevated Surface — Cards, panels, dropdowns */
+  --thirdary: #242424; /* Subtle elevated surface */
+  --primary: #4A7C86; /* Muted Teal */
+  --accent: #B99B9B; /* Soft Dusty Rose */
+  --secondary-accent: #A7B7A3; /* Light Sage */
+  --text-primary: #E8E8E8; /* Soft White — Body text & headings */
+  --text-secondary: #B8BCBE; /* Readable secondary soft white */
+  --border-color: #3A3A3A; /* Dark Border — Dividers & card outlines */
+  --button-hover: #333333;
+  --neon-color: #4A7C86;
+  --button-hero: #4A7C86;
+  --button-hero-hover: #3D6870;
+  --quick-stats-bg: #2A2A2A;
+  --bg-project-card: #2A2A2A;
+  --text-project-card: #E8E8E8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--surface);
+  --color-surface: var(--surface);
+  --color-thirdary: var(--thirdary);
+  --color-primary: var(--primary);
+  --color-accent: var(--accent);
+  --color-secondary-accent: var(--secondary-accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-border: var(--border-color);
+  --color-button-hover: var(--button-hover);
+  --color-neon: var(--neon-color);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-geist-mono);
+  --color-button-hero: var(--button-hero);
+  --color-button-hero-hover: var(--button-hero-hover);
+  --color-quick-stats-bg: var(--quick-stats-bg);
+  --color-bg-project-card: var(--bg-project-card);
+  --color-text-project-card: var(--text-project-card);
+}
+
+/* 🌈 Base HTML & body styling */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+  color: var(--text-primary);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--secondary-accent);
+  color: #FFFFFF;
+}
+
+/* ✨ Cursor blink */
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0; }
+}
+
+.animate-cursor {
+  animation: blink 1.5s infinite;
+}
+
+/* 🎈 Subtle floating */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.floating {
+  animation: float 4s ease-in-out infinite;
+}
+
+.neon {
+  box-shadow: 0 4px 20px -5px rgba(37, 63, 70, 0.08);
+}
+.dark .neon {
+  box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.35);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 6px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* 📦 Custom scrollbar for inner scroll containers */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.tech-icon-img {
+  transition: transform 0.3s ease;
+}
+
+/* 🔄 Infinite Scroll */
+@keyframes infinite-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-infinite-scroll {
+  animation: infinite-scroll 25s linear infinite;
+  width: max-content;
+}
+
+.animate-infinite-scroll:hover {
+  animation-play-state: paused;
+}

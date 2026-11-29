@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="py1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#387EB8"/><stop offset="100%" stop-color="#366994"/></linearGradient>
+    <linearGradient id="py2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#FFE052"/><stop offset="100%" stop-color="#FFC331"/></linearGradient>
+  </defs>
+  <path fill="url(#py1)" d="M63.4 12c-25.8 0-24.2 11.2-24.2 11.2v11.6h24.7v3.5H29.4S12 36.3 12 63.4c0 27.1 14.5 26.1 14.5 26.1h8.6V76.9s-.5-14.5 14.3-14.5h24.5s13.8.2 13.8-13.3V25.5S90.2 12 63.4 12zM49.8 19.8a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8z"/>
+  <path fill="url(#py2)" d="M64.6 116c25.8 0 24.2-11.2 24.2-11.2V93.2H64.1v-3.5h34.5S116 91.7 116 64.6c0-27.1-14.5-26.1-14.5-26.1h-8.6v12.6s.5 14.5-14.3 14.5H54.1s-13.8-.2-13.8 13.3v23.6S37.8 116 64.6 116zm13.6-7.8a4.4 4.4 0 1 1 0-8.8 4.4 4.4 0 0 1 0 8.8z"/>
+</svg>
