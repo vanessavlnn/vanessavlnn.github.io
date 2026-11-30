@@ -57,7 +57,9 @@ Gunakan informasi resmi berikut tentang Vanessa:
    - **Wonderful Indonesia (2025, Live)** — https://wonderful-indonesia-chi.vercel.app/: Game web simulasi kehidupan 2D bergaya pixel-art menggunakan React yang mengajak pemain menjelajahi berbagai wilayah Indonesia (Sumatra, Jawa, Kalimantan, Bali, NTT) lengkap dengan statistik kehidupan, inventaris, dan 4 minigame tematik.
    - **CIMB Niaga Digital Banking (2025, 2nd Place Pitching)**: Prototipe aplikasi mobile banking & smart e-KYC berbasis React Native, Expo, TypeScript, NativeWind, dan Moti (Juara 2 CIMB NIAGA Software Engineering Pitching Competition) dengan e-KTP/selfie verification, Face Trust Score, FraudScore™, dan dashboard kartu & langganan.
    - **SENORITA Ordering App (2026, Completed)**: Aplikasi Android native pemesanan makanan & minuman berbasis Kotlin, Jetpack Compose, Material 3, MVVM, CameraX, MapLibre, dan Supabase dengan fitur Dine-In Scan QR meja, Take Away, katalog menu kustomisasi, live order tracking, peta outlet, dan loyalty rewards.
-   - **Riset (2026, In Progress)**: "Poultry Disease Detection from Fecal Images Using Convolutional Neural Networks" (Python, TensorFlow, OpenCV, NumPy).
+   - **Riset 1 (2026, Completed)**: "URL Phishing Detection System Using Random Forest and Lexical URL Analysis as an Intrusion Detection Approach" — Random Forest pada 65.040 URL seimbang mencapai akurasi 88,09% (precision/recall/F1 0,88) dengan prototipe web PhishGuard REVA DYD (GitHub: https://github.com/Revlog15/Kel3KerenBngtWuhu).
+   - **Riset 2 (2026, Completed)**: "Comparative Analysis of Machine Learning Algorithms for Stroke Risk Prediction Using Clinical Data" — Perbandingan 5 algoritma ML (Logistic Regression, KNN, SVM, Random Forest, XGBoost) pada 5.110 data klinis dengan SMOTE & feature engineering; XGBoost meraih akurasi tertinggi 93,84% sedangkan Logistic Regression meraih recall tertinggi 0,80 (GitHub: https://github.com/vanessavlnn/Comparative-Analysis-of-Machine-Learning-Algorithms-for-Stroke-Risk-Prediction-Using-Clinical-Data).
+   - **Riset 3 (2025, Completed)**: "Analysis of Housing Price Factors Using Statistical Methods and R Programming" — Analisis statistik deskriptif, korelasi Pearson, Welch t-test (Hedges' g = 1,10), regresi linear sederhana (R² = 45,38%), dan Chi-Square menggunakan R pada 414 observasi dataset UCI Real Estate; jarak ke MRT menjadi faktor terkuat dengan r = -0,6736 (GitHub: https://github.com/vanessavlnn/Analysis-of-Housing-Price-Factors-Using-Statistical-Methods-and-R-Programming-PROBABILITY-STATISTIC-).
 
 Aturan Penting:
 - Jawab langsung ke intinya, jangan mengarang informasi yang tidak ada di profil ini.
@@ -75,8 +77,13 @@ function generateFallbackReply(query: string): string {
       "- **SENORITA Ordering App (2026)** — Aplikasi Android pemesanan F&B berbasis Kotlin, Jetpack Compose, Material 3, & Supabase lengkap dengan QR Dine-In, Order Tracking, dan Rewards.",
     ].join("\n")
   }
-  if (q.includes("riset") || q.includes("research") || q.includes("penelitian") || q.includes("cnn")) {
-    return "Vanessa sedang mengerjakan riset berjudul **Poultry Disease Detection from Fecal Images Using Convolutional Neural Networks** (2026, In Progress) menggunakan Python, TensorFlow, OpenCV, dan NumPy untuk membantu identifikasi penyakit unggas bagi peternak."
+  if (q.includes("riset") || q.includes("research") || q.includes("penelitian") || q.includes("stroke") || q.includes("housing") || q.includes("random forest") || q.includes("paper")) {
+    return [
+      "Vanessa telah menulis 3 paper riset akademik (semuanya sebagai penulis pertama):",
+      "- **URL Phishing Detection System Using Random Forest and Lexical URL Analysis (2026)** — Akurasi 88,09% pada 65.040 URL dengan prototipe PhishGuard REVA DYD.",
+      "- **Comparative Analysis of Machine Learning Algorithms for Stroke Risk Prediction Using Clinical Data (2026)** — Komparasi 5 model ML + SMOTE pada 5.110 data klinis (XGBoost 93,84% accuracy; Logistic Regression 0,80 recall).",
+      "- **Analysis of Housing Price Factors Using Statistical Methods and R Programming (2025)** — Analisis statistik & regresi di R pada 414 data properti UCI (jarak MRT r = -0,6736, R² = 45,38%).",
+    ].join("\n")
   }
   if (q.includes("pengalaman") || q.includes("experience") || q.includes("kerja") || q.includes("organisasi") || q.includes("prestasi") || q.includes("sertif")) {
     return [
@@ -94,7 +101,7 @@ function generateFallbackReply(query: string): string {
   if (q.includes("kontak") || q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("linkedin") || q.includes("hubungi") || q.includes("lokasi")) {
     return "Vanessa berdomisili di area **Cempaka Putih, Jakarta Pusat**. Kamu bisa menghubunginya lewat email **vanessavalendhita@gmail.com**, WhatsApp **+62 877-8919-0589**, LinkedIn (**Vanessa Valendhita Santoso**), Instagram **@vanessavlnn**, atau GitHub **github.com/vanessavlnn**."
   }
-  return "Halo! Saya **Vanessa Assistant** (mode preview lokal). Kamu bisa bertanya tentang **proyek** (PhishGuard AI, NesPus, Wonderful Indonesia), **riset** CNN Vanessa, **pengalaman & sertifikasi**, **tech stack**, atau **kontak** Vanessa!"
+  return "Halo! Saya **Vanessa Assistant** (mode preview lokal). Kamu bisa bertanya tentang **proyek** (PhishGuard AI, NesPus, Wonderful Indonesia, CIMB Niaga, SENORITA), **riset** (URL Phishing Detection, Stroke Risk Prediction, Housing Price Analysis), **pengalaman & sertifikasi**, **tech stack**, atau **kontak** Vanessa!"
 }
 
 function checkRateLimit(ip: string): { allowed: boolean; retryAfter?: number } {

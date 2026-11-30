@@ -31,35 +31,106 @@ interface ResearchItem {
 
 const researchList: ResearchItem[] = [
   {
-    id: "poultry-disease-detection",
-    title: "Poultry Disease Detection from Fecal Images Using Convolutional Neural Networks",
+    id: "url-phishing-random-forest",
+    title:
+      "URL Phishing Detection System Using Random Forest and Lexical URL Analysis as an Intrusion Detection Approach",
     year: "2026",
-    status: "In Progress",
-    topic: "Computer Vision · Deep Learning",
+    status: "Completed",
+    topic: "Cybersecurity · Machine Learning",
     summary:
-      "Investigating CNN architectures for automated classification of poultry diseases based on visual analysis of fecal samples, aiming to provide accessible diagnostic tools for small-scale farmers.",
-    stack: ["Python", "TensorFlow", "OpenCV", "NumPy"],
+      "Developed a lightweight anomaly-based phishing detection approach combining lexical URL feature extraction and Random Forest classification (88.09% accuracy on 65,040 balanced URLs), demonstrated through the PhishGuard REVA DYD web prototype.",
+    stack: ["Python", "Random Forest", "Scikit-learn", "Flask", "Lexical URL Analysis"],
     details: {
       abstract:
-        "This research explores the application of convolutional neural networks (CNNs) for automated poultry disease detection through fecal image analysis. The study evaluates multiple CNN architectures on a custom-labeled dataset to determine the most effective approach for classifying common poultry diseases.",
+        "Phishing attacks exploit social engineering through deceptive URLs to compromise user confidentiality. This study analyzes real-world Phishing-as-a-Service threats and develops a machine learning detection approach using Random Forest trained on lexical URL characteristics—such as URL length, path length, subdomain count, special characters, HTTPS usage, and suspicious keywords—paired with the PhishGuard REVA DYD web proof-of-concept.",
       objective:
-        "Develop and evaluate a CNN-based classification system capable of identifying common poultry diseases from fecal images with sufficient accuracy for practical deployment in small-scale farming environments.",
+        "Design an automated, lightweight lexical URL phishing classifier as an additional intrusion detection layer and translate ML predictions into an accessible web interface with transparent risk explanations.",
       methodology:
-        "A dataset of poultry fecal images was collected and labeled by category. Multiple CNN architectures were trained and compared using transfer learning. Data augmentation techniques were applied to address class imbalance and improve generalization.",
-      data: "Custom dataset of labeled poultry fecal images collected from local farms, supplemented with publicly available veterinary reference images. Images were preprocessed, augmented, and split into training, validation, and test sets.",
+        "Quantitative experimental workflow covering dataset collection, cleaning and normalization, binary label encoding, lexical URL feature extraction, balanced undersampling, train-test splitting, Random Forest training, confusion-matrix evaluation, threat modeling (CIA Triad & IDS), and Flask prototype integration.",
+      data: "Balanced binary dataset of 65,040 URLs (32,520 benign and 32,520 phishing) filtered and undersampled from a multi-class public URL corpus (including benign, phishing, defacement, and malware categories).",
       approach:
-        "Transfer learning using pre-trained CNN models fine-tuned on the domain-specific dataset. Architectures compared include variations of established models adapted for the classification task.",
+        "Anomaly-based intrusion detection using a Random Forest ensemble classifier over lexical features (path_length, url_length, num_subdomains, num_slashes_path, domain_length, num_dots_domain, num_special_chars, has_https, has_suspicious_word, and has_ip) without fetching full webpage content.",
       evaluation:
-        "Models evaluated using accuracy, precision, recall, F1-score, and confusion matrix analysis on a held-out test set.",
+        "Evaluated via accuracy, per-class precision, recall, F1-score, confusion matrix (5,832 TN, 5,627 TP, 754 FP, 795 FN), correlation heatmap, and Random Forest feature importance ranking.",
       findings:
-        "Research is currently in progress. Preliminary results show promising classification performance on the validation set, but further evaluation and testing are needed.",
+        "Random Forest achieved 88.09% overall accuracy with balanced performance across classes (phishing: 0.88 precision, 0.88 recall, 0.88 F1-score; benign: 0.88 precision, 0.89 recall, 0.88 F1-score). Feature importance revealed path_length, url_length, num_subdomains, num_slashes_path, and domain_length as the top discriminative signals.",
       limitations:
-        "Dataset size is limited. Image quality varies due to different capture conditions. The model has not yet been validated in real-world deployment scenarios.",
+        "Restricted to lexical URL analysis without inspecting HTML DOM structure, webpage visuals, or email headers; evaluated solely with Random Forest; and deployed as a proof-of-concept web app rather than a production browser extension or email gateway.",
       contribution:
-        "Dataset collection and labeling, model training and evaluation pipeline, literature review, and experimental design.",
+        "First author — contributed to phishing case & threat modeling analysis, lexical feature extraction and Random Forest evaluation, PhishGuard REVA DYD prototype development, and paper writing.",
     },
     links: {
-      repository: "https://github.com/vanessavlnn",
+      repository: "https://github.com/Revlog15/Kel3KerenBngtWuhu",
+      paper: "/research/url-phishing-detection-random-forest.pdf",
+    },
+  },
+  {
+    id: "stroke-risk-ml-comparative",
+    title:
+      "Comparative Analysis of Machine Learning Algorithms for Stroke Risk Prediction Using Clinical Data",
+    year: "2026",
+    status: "Completed",
+    topic: "Machine Learning · Healthcare Analytics",
+    summary:
+      "Benchmarked five machine learning classifiers (Logistic Regression, KNN, SVM, Random Forest, XGBoost) on 5,110 clinical records with SMOTE and engineered risk indicators, achieving 93.84% accuracy with XGBoost and 0.80 recall with Logistic Regression.",
+    stack: ["Python", "XGBoost", "Scikit-learn", "SMOTE", "Random Forest", "SVM"],
+    details: {
+      abstract:
+        "Early stroke risk assessment is vital for clinical prevention, yet medical datasets suffer from missing values and severe class imbalance. This study benchmarks five classifiers—Logistic Regression, K-Nearest Neighbors, Support Vector Machine, Random Forest, and XGBoost—on the structured Healthcare Stroke Dataset using median imputation, leakage-free scaling, SMOTE oversampling, and four engineered clinical risk features.",
+      objective:
+        "Compare multiple ML classifiers under a unified preprocessing pipeline, identify the strongest model across accuracy, precision, recall, and F1-score, determine the most influential clinical predictors, and assess engineered risk indicators.",
+      methodology:
+        "End-to-end comparative ML pipeline: data inspection, median BMI imputation (201 missing values), one-hot encoding, 80:20 train-test split, StandardScaler fitted strictly on training data, SMOTE applied only to the training split, exploratory correlation analysis, and fixed-parameter cross-algorithm evaluation.",
+      data: "Healthcare Stroke Dataset (Kaggle) comprising 5,110 structured patient records with clinical and demographic variables (age, hypertension, heart_disease, avg_glucose_level, BMI, smoking_status, work_type, Residence_type, ever_married) and an imbalanced binary stroke target.",
+      approach:
+        "Compared linear (Logistic Regression), instance-based (KNN), kernel-based (SVM), bagging (Random Forest), and gradient boosting (XGBoost) classifiers enhanced with four engineered features: age_group, bmi_category, cardiovascular_risk, and metabolic_risk.",
+      evaluation:
+        "Benchmarked using accuracy, precision, recall, and F1-score, complemented by confusion-matrix error analysis (XGBoost: 954 TN, 18 FP, 45 FN, 5 TP) and top-10 XGBoost feature importance.",
+      findings:
+        "XGBoost led overall accuracy (93.84%) and precision (0.2174), followed closely by Random Forest (93.05%). Logistic Regression achieved the highest sensitivity with 0.80 recall and 0.2332 F1-score (74.27% accuracy), while SVM balanced 84.05% accuracy with 0.44 recall. Feature importance confirmed age as the dominant predictor, with age and engineered cardiovascular_risk showing the strongest correlation with stroke (~0.25).",
+      limitations:
+        "Severe class imbalance still resulted in high false negatives for tree-based models; study relied solely on tabular clinical features without medical imaging or external hospital validation, and used baseline hyperparameters without extensive tuning.",
+      contribution:
+        "First author — contributed to preprocessing & SMOTE pipeline design, clinical feature engineering, 5-model experimental benchmarking, visualization, and manuscript authorship.",
+    },
+    links: {
+      repository:
+        "https://github.com/vanessavlnn/Comparative-Analysis-of-Machine-Learning-Algorithms-for-Stroke-Risk-Prediction-Using-Clinical-Data",
+      paper: "/research/stroke-risk-prediction-ml-comparative.pdf",
+    },
+  },
+  {
+    id: "housing-price-statistical-r",
+    title: "Analysis of Housing Price Factors Using Statistical Methods and R Programming",
+    year: "2025",
+    status: "Completed",
+    topic: "Statistics · Data Analysis",
+    summary:
+      "Conducted descriptive, inferential, correlation, and regression analyses in R on 414 real estate transactions, confirming MRT proximity (r = −0.6736, R² = 0.4538) and geographic latitude zone (Hedges' g = 1.10) as dominant price drivers.",
+    stack: ["R", "RStudio", "ggplot2", "dplyr", "psych", "Statistical Inference"],
+    details: {
+      abstract:
+        "Understanding urban housing valuation requires rigorous statistical evidence across property and location variables. Using R Programming on 414 transactions from the UCI Real Estate Valuation Dataset, this study combines descriptive statistics, Pearson correlation, one-sample and Welch two-sample t-tests, simple linear regression with classical assumption diagnostics, and chi-square testing to identify significant drivers of price per unit area.",
+      objective:
+        "Quantify descriptive distributions and normality, test mean housing prices against a benchmark and across geographic latitude zones, model the effect of MRT station distance on unit price, and examine associations between nearby convenience stores and location zones.",
+      methodology:
+        "Column standardization and feature engineering of two categorical variables (conv_cat for convenience store tiers and zone splitting Zone_HighLat vs Zone_LowLat), followed by descriptive profiling, visual EDA (histograms, scatter plots, boxplots, Q-Q plots), parametric/robust hypothesis testing, and OLS regression diagnostics in RStudio.",
+      data: "UCI Machine Learning Repository Real Estate Valuation Dataset containing 414 property transaction observations across 8 base variables (house_age, distance_mrt, conv_stores, latitude, longitude, price_unit) plus 2 engineered categorical features (conv_cat, zone) with zero missing values.",
+      approach:
+        "Implemented statistical inference in R using dplyr, ggplot2, and psych: Pearson correlation matrix, one-sample t-test (μ = 40), Levene's variance homogeneity test leading to Welch Two-Sample t-test with Hedges' g effect size, OLS regression (price_unit ~ distance_mrt), Shapiro-Wilk residual normality test, and Chi-Square independence test.",
+      evaluation:
+        "Assessed via p-values (α = 0.05), 95% confidence intervals, correlation coefficients (r), Hedges' g effect size, coefficient of determination (R²), F-statistic, Shapiro-Wilk W statistic, and residual diagnostic plots.",
+      findings:
+        "Distance to MRT was the strongest price predictor (r = −0.6736), followed by nearby convenience stores (r = 0.5710), while house age showed only weak correlation (r = −0.2106). Mean price (37.98) differed significantly from 40 (p = 0.0027); Zone_HighLat (Mean = 44.45) significantly exceeded Zone_LowLat (Mean = 31.32, t = 11.174, p < 2.2e-16) with a large effect size (Hedges' g = 1.10). Simple linear regression confirmed MRT distance significantly reduces price (slope = −0.00726, R² = 0.4538), and Chi-Square confirmed store-tier dependence on zone.",
+      limitations:
+        "Shapiro-Wilk testing on regression residuals (W = 0.9325, p = 9.639e-13) and Residuals vs Fitted plots revealed non-normality, non-linearity, and potential heteroskedasticity—indicating that simple linear regression alone is suboptimal and motivating multiple or non-linear models.",
+      contribution:
+        "First author — led R statistical scripting, hypothesis testing, regression diagnostics, ggplot2 visualizations, and full report writing.",
+    },
+    links: {
+      repository:
+        "https://github.com/vanessavlnn/Analysis-of-Housing-Price-Factors-Using-Statistical-Methods-and-R-Programming-PROBABILITY-STATISTIC-",
+      paper: "/research/housing-price-factors-statistical-r.pdf",
     },
   },
 ]
@@ -68,13 +139,19 @@ export default function Research() {
   const [selected, setSelected] = useState<ResearchItem | null>(null)
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null)
+    }
+
     if (selected) {
       document.body.style.overflow = "hidden"
+      window.addEventListener("keydown", handleKeyDown)
     } else {
       document.body.style.overflow = "unset"
     }
     return () => {
       document.body.style.overflow = "unset"
+      window.removeEventListener("keydown", handleKeyDown)
     }
   }, [selected])
 
@@ -145,19 +222,40 @@ export default function Research() {
                   <span className="w-8 h-[2px] bg-primary group-hover/btn:bg-accent group-hover/btn:w-12 transition-all duration-300" />
                 </button>
 
-                {item.links.repository && (
-                  <a
-                    href={item.links.repository}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary hover:text-accent transition-colors"
-                  >
-                    Repository
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                )}
+                <div className="flex flex-wrap items-center gap-5">
+                  {item.links.paper && (
+                    <a
+                      href={item.links.paper}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-accent hover:text-primary transition-colors"
+                    >
+                      Read Paper (PDF)
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          strokeWidth="2"
+                          d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"
+                        />
+                      </svg>
+                    </a>
+                  )}
+
+                  {item.links.repository && (
+                    <a
+                      href={item.links.repository}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-primary hover:text-accent transition-colors"
+                    >
+                      Repository
+                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                      </svg>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
           </FadeUp>
@@ -217,19 +315,29 @@ export default function Research() {
               </div>
 
               <div className="p-6 border-t border-border flex flex-col sm:flex-row gap-4 bg-foreground">
+                {selected.links.paper && (
+                  <a
+                    href={selected.links.paper}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 text-center font-bold text-sm tracking-widest uppercase bg-primary hover:bg-accent text-white py-4 rounded-xl hover:-translate-y-1 transition-all duration-300"
+                  >
+                    Read Paper (PDF)
+                  </a>
+                )}
                 {selected.links.repository && (
                   <a
                     href={selected.links.repository}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 text-center font-bold text-sm tracking-widest uppercase bg-primary hover:bg-accent text-white py-4 rounded-xl hover:-translate-y-1 transition-all duration-300"
+                    className="flex-1 text-center font-bold text-sm tracking-widest uppercase border-2 border-border text-primary hover:border-primary hover:-translate-y-1 py-4 rounded-xl transition-all duration-300"
                   >
                     View Repository
                   </a>
                 )}
                 <button
                   onClick={() => setSelected(null)}
-                  className="cursor-pointer flex-1 text-center font-bold text-sm tracking-widest uppercase border-2 border-border text-text-primary hover:border-primary py-4 rounded-xl transition-all duration-300"
+                  className="cursor-pointer sm:w-auto px-8 text-center font-bold text-sm tracking-widest uppercase border-2 border-border text-text-secondary hover:text-text-primary hover:border-primary py-4 rounded-xl transition-all duration-300"
                 >
                   Close
                 </button>

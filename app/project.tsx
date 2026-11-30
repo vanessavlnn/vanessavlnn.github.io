@@ -460,6 +460,7 @@ const projectList: ProjectItem[] = [
       "Clean dark cybersecurity UI with actionable analysis explanations",
     ],
     tech: ["Python", "Flask", "Scikit-learn", "HTML", "CSS", "JavaScript"],
+    githubUrl: "https://github.com/Revlog15/Kel3KerenBngtWuhu",
     liveDemoUrl: "https://computer-securty.vercel.app/index.html",
   },
   {
