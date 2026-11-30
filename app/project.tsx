@@ -111,12 +111,12 @@ export default function Project() {
             <span className="w-8 h-[2px] bg-primary group-hover/btn:bg-accent group-hover/btn:w-12 transition-all duration-300" />
           </button>
 
-          {project.githubUrl && (
+          {(project.liveDemoUrl || project.githubUrl) && (
             <a
-              href={project.githubUrl}
+              href={project.liveDemoUrl || project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`${project.title} link`}
+              aria-label={`Open ${project.title}`}
               className="p-2 border border-border rounded-full text-primary hover:text-white hover:bg-accent hover:border-accent transition-all duration-300"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -243,6 +243,16 @@ export default function Project() {
               </div>
 
               <div className="p-6 md:p-8 overflow-y-auto flex-grow custom-scrollbar space-y-8">
+                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-border bg-thirdary">
+                  <Image
+                    src={activeProject.imagePath}
+                    alt={`${activeProject.title} UI preview`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 768px) 92vw, 720px"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-text-secondary/10">
                   <div>
                     <span className="text-xs font-bold tracking-widest text-text-secondary uppercase block mb-2">
@@ -365,7 +375,7 @@ export default function Project() {
               </div>
 
               <div className="p-6 border-t border-border flex flex-col sm:flex-row gap-4 bg-foreground">
-                {activeProject.liveDemoUrl ? (
+                {activeProject.liveDemoUrl && (
                   <a
                     href={activeProject.liveDemoUrl}
                     target="_blank"
@@ -374,16 +384,20 @@ export default function Project() {
                   >
                     Live Demo
                   </a>
-                ) : (
-                  <button
-                    disabled
-                    className="flex-1 text-center font-bold text-sm tracking-widest uppercase bg-thirdary text-text-secondary opacity-60 cursor-not-allowed py-4 rounded-xl border border-border"
-                  >
-                    Demo Coming Soon
-                  </button>
                 )}
 
-                {activeProject.isPrivateRepo || !activeProject.githubUrl ? (
+                {activeProject.githubUrl && !activeProject.isPrivateRepo && (
+                  <a
+                    href={activeProject.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 flex justify-center items-center gap-2 text-center font-bold text-sm tracking-widest uppercase border-2 border-border text-primary hover:border-primary hover:-translate-y-1 transition-all duration-300 py-4 rounded-xl"
+                  >
+                    Source Code
+                  </a>
+                )}
+
+                {activeProject.isPrivateRepo && (
                   <button
                     disabled
                     className="flex-1 flex justify-center items-center gap-2 text-center font-bold text-sm tracking-widest uppercase border-2 border-border text-text-secondary opacity-50 cursor-not-allowed py-4 rounded-xl"
@@ -396,18 +410,20 @@ export default function Project() {
                         d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
                       />
                     </svg>
-                    Source Code
+                    Private Repo
                   </button>
-                ) : (
-                  <a
-                    href={activeProject.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex-1 flex justify-center items-center gap-2 text-center font-bold text-sm tracking-widest uppercase border-2 border-border text-primary hover:border-primary hover:-translate-y-1 transition-all duration-300 py-4 rounded-xl"
-                  >
-                    Source Code
-                  </a>
                 )}
+
+                <button
+                  onClick={() => setIsOpen(null)}
+                  className={`cursor-pointer text-center font-bold text-sm tracking-widest uppercase py-4 rounded-xl transition-all duration-300 ${
+                    activeProject.liveDemoUrl || activeProject.githubUrl
+                      ? "flex-1 border-2 border-border text-text-primary hover:border-primary"
+                      : "w-full bg-primary hover:bg-accent text-white hover:-translate-y-0.5"
+                  }`}
+                >
+                  Close
+                </button>
               </div>
             </motion.div>
           </div>
@@ -420,133 +436,138 @@ export default function Project() {
 const projectList: ProjectItem[] = [
   {
     index: 0,
-    id: "sikat",
-    imagePath: "/images/project-sikat.png",
-    title: "SIKAT",
+    id: "phishguard-ai",
+    imagePath: "/images/project-phishing-detector.png",
+    title: "PhishGuard AI",
     year: "2026",
-    category: "Software Engineering",
-    status: "In Development",
-    role: "Full-Stack Developer & ML Engineer",
+    category: "AI & Cybersecurity",
+    status: "Live",
+    role: "ML & Web Developer",
     shortDescription:
-      "Sistem Informasi Kesehatan Ayam Terintegrasi — a web-based poultry health management system with AI-powered disease detection from fecal images and IoT monitoring.",
+      "A machine learning web app that analyzes suspicious URLs in real time to detect phishing threats, displaying threat levels, confidence scores, and security indicators.",
     overview:
-      "SIKAT is a web-based integrated poultry health information system designed to assist farmers in monitoring flock health. It combines AI-based disease detection from fecal images with real-time environmental monitoring through IoT sensors.",
+      "PhishGuard AI (REVA DYD) is a machine learning-based URL phishing detection web application built to help users spot malicious websites before clicking. It inspects URL structure and security signals in real time to classify links and explain potential phishing risks clearly.",
     problem:
-      "Small-scale poultry farmers often lack access to veterinary expertise, leading to delayed disease identification and significant losses. Manual health monitoring is time-consuming and unreliable.",
+      "Phishing attacks disguise malicious links behind deceptive URLs that look legitimate at a glance, making manual inspection slow and risky for everyday users.",
     objective:
-      "Build an accessible, integrated system that automates poultry disease detection using computer vision and provides real-time environmental monitoring to improve farm management decisions.",
-    contribution:
-      "Developed the full-stack web application, trained the CNN model for fecal image classification, designed the database schema, and integrated the IoT sensor data pipeline.",
+      "Build an accessible real-time web detector that uses machine learning to classify suspicious URLs and surface transparent security insights.",
     implementation:
-      "The system uses a convolutional neural network (CNN) trained on a labeled dataset of poultry fecal images to classify potential diseases. Environmental data (temperature, humidity, ammonia levels) is collected via IoT sensors and displayed on a real-time dashboard. The backend is built with Flask and the frontend uses React.",
+      "Built with an HTML, CSS, and JavaScript frontend integrated with a Python Flask backend and a Scikit-learn classification pipeline. The engine extracts lexical and security features—such as HTTPS status, raw IP usage, URL length, and suspicious symbol patterns—to return a threat level and confidence score.",
     features: [
-      "AI-powered disease detection from fecal image uploads",
-      "Real-time IoT environmental monitoring dashboard",
-      "Historical health records and trend analysis",
-      "Alert system for abnormal environmental conditions",
-      "User-friendly interface for non-technical farmers",
+      "Real-time suspicious URL scanning and phishing classification",
+      "Threat level, prediction outcome, and model confidence score cards",
+      "Automated URL indicator checks (HTTPS status, IP usage, URL length, suspicious symbols)",
+      "Clean dark cybersecurity UI with actionable analysis explanations",
     ],
-    challenges:
-      "Collecting and labeling a sufficient dataset of poultry fecal images was difficult. Ensuring the model generalizes well across different lighting conditions and camera qualities required significant data augmentation.",
-    lessons:
-      "Learned about deploying ML models in resource-constrained environments, integrating IoT data streams with web applications, and designing user interfaces for non-technical audiences.",
-    tech: ["Python", "Flask", "TensorFlow", "React", "IoT", "PostgreSQL"],
-    githubUrl: "https://github.com/vanessavlnn",
-    isPrivateRepo: false,
+    tech: ["Python", "Flask", "Scikit-learn", "HTML", "CSS", "JavaScript"],
+    liveDemoUrl: "https://computer-securty.vercel.app/index.html",
   },
   {
     index: 1,
-    id: "ecoguard",
-    imagePath: "/images/project-ecoguard.png",
-    title: "EcoGuard",
+    id: "nespus",
+    imagePath: "/images/project-nespus.png",
+    title: "NesPus",
     year: "2025",
-    category: "Mobile Development",
-    status: "Completed",
-    role: "Mobile Developer",
+    category: "Web Development",
+    status: "Live",
+    role: "Full-Stack Web Developer",
     shortDescription:
-      "An Android application for environmental monitoring and reporting, enabling users to document and track ecological concerns in their communities.",
+      "A digital library web platform that simplifies browsing book catalogs, online borrowing, due-date monitoring, and complete loan history tracking.",
     overview:
-      "EcoGuard is an Android-based environmental monitoring app that empowers community members to report and track ecological issues such as pollution, illegal dumping, and deforestation.",
+      "NesPus is a web-based digital school library system built to streamline book discovery and borrowing workflows. Users can register and sign in securely, browse the catalog, borrow books online, and monitor active loans alongside their nearest return deadlines from a clean dashboard.",
+    problem:
+      "Manual library record-keeping makes it hard for students to check available books, monitor active loans, or keep track of return due dates.",
     objective:
-      "Create a mobile platform that makes environmental reporting accessible and actionable for community members and local authorities.",
-    contribution:
-      "Led mobile development using Kotlin and Android Studio. Implemented Firebase integration for real-time data sync, Google Maps API for location-based reporting, and the reporting workflow.",
+      "Create an intuitive, responsive digital library platform that centralizes book browsing, online loan management, and borrowing history.",
     implementation:
-      "Built with Kotlin following MVVM architecture. Uses Firebase Firestore for data storage, Firebase Auth for user management, and Google Maps API for geolocation features. Reports include photos, descriptions, GPS coordinates, and severity classification.",
+      "Developed with a responsive HTML, CSS, and JavaScript frontend connected to a Node.js and Express backend supporting validated student registration (NIS, entry year, phone, and credentials), authentication, and dynamic loan tracking.",
     features: [
-      "Location-based environmental issue reporting",
-      "Photo documentation with GPS tagging",
-      "Real-time report tracking and status updates",
-      "Community feed of nearby environmental reports",
-      "Integration with Google Maps for visualization",
+      "Secure login and validated student registration (NIS, entry year, and credentials)",
+      "Digital book catalog with cover previews and quick collection browsing",
+      "Dashboard overview showing active borrowed books and nearest due dates",
+      "Dedicated borrowing status and complete loan history tracking panels",
     ],
-    challenges:
-      "Handling offline scenarios gracefully while ensuring data consistency when the device reconnects was a significant challenge.",
-    lessons:
-      "Strengthened understanding of Android architecture components, Firebase integration patterns, and designing for intermittent connectivity.",
-    tech: ["Kotlin", "Android Studio", "Firebase", "Google Maps API"],
-    githubUrl: "https://github.com/vanessavlnn",
-    isPrivateRepo: false,
+    tech: ["HTML", "CSS", "JavaScript", "Node.js", "Express"],
+    liveDemoUrl: "https://perpus-3-theta.vercel.app/",
   },
   {
     index: 2,
-    id: "unity-game",
-    imagePath: "/images/project-platformer.png",
-    title: "2D Platformer Game",
+    id: "wonderful-indonesia",
+    imagePath: "/images/project-wonderful-indonesia.png",
+    title: "Wonderful Indonesia",
     year: "2025",
-    category: "Game Development",
-    status: "Completed",
-    role: "Game Developer",
+    category: "Web Game",
+    status: "Live",
+    role: "Frontend & Game Developer",
     shortDescription:
-      "A 2D platformer game built with Unity and C#, featuring multiple levels, enemy AI, collectibles, and physics-based gameplay mechanics.",
+      "An interactive pixel-art 2D life simulation browser game where players explore iconic Indonesian regions, manage daily stats, and play regional minigames.",
     overview:
-      "A side-scrolling 2D platformer game built in Unity as a game development course project. Features multiple levels with increasing difficulty, enemy AI patterns, collectible items, and physics-based movement mechanics.",
+      "Wonderful Indonesia is a React-based pixel-art life simulation and exploration game set across the Indonesian archipelago. Players pick an avatar, travel between Sumatra (Danau Toba), Jawa, Kalimantan (Gunung Kelam), Bali, and NTT (Komodo Island), balance daily life stats, manage coins and inventory, and take on location-themed minigames.",
     objective:
-      "Learn game development fundamentals including game loops, physics simulation, sprite animation, and level design through building a complete playable game.",
-    contribution:
-      "Sole developer — designed and implemented all gameplay systems, enemy AI behavior, level layouts, UI, and game state management.",
+      "Blend interactive frontend state management with Indonesian cultural exploration through an engaging, playable browser-based simulation game.",
+    implementation:
+      "Engineered as a React single-page application featuring real-time in-game clock and player vitals (hunger, sleep, hygiene, happiness, and Life Satisfaction Score), an interactive pixel world map, an inventory modal, and four custom mini-games.",
     features: [
-      "Multiple levels with progressive difficulty",
-      "Enemy AI with patrol and chase behaviors",
-      "Physics-based character movement and jumping",
-      "Collectible items and scoring system",
-      "Game state management (menu, play, pause, game over)",
+      "Pixel-art exploration map covering Sumatra, Jawa, Kalimantan, Bali, and NTT",
+      "Dynamic life simulation stats and Life Satisfaction Score tracking",
+      "Four themed minigames: Fishing (Danau Toba), Feeding Komodo, Mining, and Treasure Hunt",
+      "In-game economy, rest/hotel activities, and usable item inventory system",
     ],
-    challenges:
-      "Balancing difficulty across levels while keeping gameplay engaging. Implementing responsive controls that feel natural on different frame rates.",
-    lessons:
-      "Gained practical experience with Unity's component system, C# scripting, 2D physics, and iterative game design through playtesting.",
-    tech: ["C#", "Unity", "2D Physics"],
-    isPrivateRepo: true,
+    tech: ["React", "JavaScript", "HTML", "CSS"],
+    liveDemoUrl: "https://wonderful-indonesia-chi.vercel.app/",
   },
   {
     index: 3,
-    id: "portfolio-site",
-    imagePath: "/images/project-portfolio.png",
-    title: "Personal Portfolio Website",
-    year: "2026",
-    category: "Web Development",
-    status: "In Development",
-    role: "Designer & Developer",
+    id: "cimb-niaga-app",
+    imagePath: "/images/project-cimbniaga.png",
+    title: "CIMB Niaga Digital Banking",
+    year: "2025",
+    category: "Mobile Development",
+    status: "2nd Place · Pitching",
+    role: "Mobile UI/UX & App Developer",
     shortDescription:
-      "A modern interactive personal portfolio built with Next.js, TypeScript, Tailwind CSS, and Motion to showcase projects, research, skills, and experience.",
+      "A React Native mobile banking and smart e-KYC onboarding prototype featuring biometric Face Trust scoring, FraudScore™ risk validation, and a modern dark banking dashboard.",
     overview:
-      "A personal portfolio website showcasing Vanessa's projects, academic research, skills, and experience with dark/light theming, interactive modals, smooth animations, and an AI portfolio assistant.",
+      "Created for the CIMB NIAGA Software Engineering Pitching Competition (2nd Place Winner), this React Native & Expo mobile banking prototype reimagines digital account opening and daily banking. It connects a full end-to-end e-KYC workflow—e-KTP capture, selfie verification, OTP, AI Face Trust Score, and FraudScore™—with a sleek dashboard for balances, cards, and subscriptions.",
+    problem:
+      "Conventional digital banking onboarding often feels fragmented and high-friction, while banks still need reliable identity and fraud signals to approve accounts safely.",
     objective:
-      "Create a distinctive, memorable portfolio that reflects my journey as an Informatics student exploring software engineering, machine learning, and creative technology.",
-    contribution:
-      "Full design adaptation, content curation, responsive layout, and interactive feature integration.",
+      "Design and build an interactive cross-platform mobile banking prototype that balances frictionless onboarding with transparent AI trust and fraud scoring.",
+    implementation:
+      "Built with React Native, Expo Router, TypeScript, NativeWind, Moti animations, Expo Camera, and Local Authentication across 14+ interactive screens spanning Sign In, multi-step e-KYC verification, FraudScore™, digital signing, and the Home banking dashboard.",
     features: [
-      "Interactive Dark & Light Mode",
-      "Animated Hero, Timeline, and Glare Project Cards",
-      "Detailed Project Case Study & Research Modals",
-      "Built-in AI Portfolio Assistant",
+      "Complete digital e-KYC onboarding (e-KTP capture, selfie verification, OTP, and digital signing)",
+      "AI Identity Trust Score and FraudScore™ risk evaluation breakdown screens",
+      "Dark banking dashboard with account summary, multi-card carousel, and active subscriptions",
+      "Quick-access Sign In screen with Flazz, QRIS, Transfer, and Cardless shortcuts",
     ],
-    lessons:
-      "Practiced building responsive UI systems with Next.js App Router, Tailwind CSS, and Motion animations.",
-    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
-    githubUrl: "https://github.com/vanessavlnn/vanessavlnn.github.io",
-    liveDemoUrl: "https://vanessavlnn.github.io",
-    isPrivateRepo: false,
+    tech: ["React Native", "Expo", "TypeScript", "NativeWind", "Moti"],
+  },
+  {
+    index: 4,
+    id: "senorita-app",
+    imagePath: "/images/project-senorita.png",
+    title: "SENORITA Ordering App",
+    year: "2026",
+    category: "Mobile Development",
+    status: "Completed",
+    role: "Android Developer",
+    shortDescription:
+      "A native Android F&B ordering app built with Kotlin, Jetpack Compose, and Supabase featuring Dine-In QR scanning, Take Away, live order tracking, outlet maps, and loyalty rewards.",
+    overview:
+      "SENORITA is a native Android food and beverage ordering application developed in Kotlin and Jetpack Compose for the Mobile Application Programming (IF570L) course at UMN. Users can search and filter categorized menus, customize items, order Dine-In (via table QR) or Take Away, track kitchen progress live, inspect digital receipts, locate outlets, and redeem loyalty points.",
+    problem:
+      "Dine-in ordering, takeaway pickups, and loyalty rewards are often fragmented across manual menus and separate cards, causing queues and inconsistent dining experiences.",
+    objective:
+      "Build a full-featured MVVM native Android ordering app with a cohesive Material 3 design system and Supabase cloud backend.",
+    implementation:
+      "Engineered with Kotlin, Jetpack Compose, custom Material 3 theming, Navigation Compose, StateFlow/ViewModel MVVM architecture, CameraX for QR table scanning, MapLibre GL + Play Services Location for interactive outlet maps, and Supabase (PostgREST & Auth) via Ktor.",
+    features: [
+      "Categorized menu catalog with live search, promo tags, and dish customization (spiciness, size, add-ons)",
+      "Dine-In (CameraX QR table scanner) & Take Away checkout with cart, payment, and online receipts",
+      "Real-time step-by-step Order Tracking, order history, and interactive MapLibre outlet locator",
+      "SENORITA Rewards loyalty point system, voucher redemption, and Supabase Auth & PostgREST sync",
+    ],
+    tech: ["Kotlin", "Jetpack Compose", "Material 3", "Supabase", "CameraX", "MVVM"],
   },
 ]

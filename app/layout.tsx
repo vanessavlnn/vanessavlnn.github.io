@@ -16,15 +16,17 @@ export const metadata: Metadata = {
     template: "%s | Vanessa Portfolio",
   },
   description:
-    "Personal portfolio of Vanessa Valendhita Santoso — Informatics student at Universitas Multimedia Nusantara exploring software development, machine learning, and creative technology.",
+    "Personal portfolio of Vanessa Valendhita Santoso — 5th-semester Informatics student at Universitas Multimedia Nusantara building software, machine learning, web, and cybersecurity solutions.",
   keywords: [
     "Vanessa Valendhita Santoso",
     "vanessa.dev",
     "Portfolio",
     "Informatics",
-    "Software Developer",
+    "Software Engineering",
     "Machine Learning",
-    "Computer Vision",
+    "Artificial Intelligence",
+    "Cybersecurity",
+    "Web Development",
     "Universitas Multimedia Nusantara",
   ],
   authors: [{ name: "Vanessa Valendhita Santoso" }],
@@ -35,11 +37,11 @@ export const metadata: Metadata = {
     url: "/",
     title: "Vanessa Valendhita Santoso | Portfolio",
     description:
-      "Informatics student exploring software development, machine learning, and creative technology.",
+      "5th-semester Informatics student at UMN building software, machine learning, web, and cybersecurity solutions.",
     siteName: "Vanessa Portfolio",
     images: [
       {
-        url: "/images/hero.png",
+        url: "/images/hero.jpeg",
         width: 1200,
         height: 630,
         alt: "Vanessa Valendhita Santoso Portfolio",
@@ -50,13 +52,13 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Vanessa Valendhita Santoso | Portfolio",
     description:
-      "Informatics student exploring software development, machine learning, and creative technology.",
-    images: ["/images/hero.png"],
+      "5th-semester Informatics student at UMN building software, machine learning, web, and cybersecurity solutions.",
+    images: ["/images/hero.jpeg"],
   },
   icons: {
-    icon: "/images/hero.png",
-    shortcut: "/images/hero.png",
-    apple: "/images/hero.png",
+    icon: "/images/hero.jpeg",
+    shortcut: "/images/hero.jpeg",
+    apple: "/images/hero.jpeg",
   },
   alternates: {
     canonical: "/",

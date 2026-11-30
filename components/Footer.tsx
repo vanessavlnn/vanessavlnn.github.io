@@ -18,8 +18,11 @@ export default function Footer() {
           <a href="https://github.com/vanessavlnn" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest">
             GitHub
           </a>
-          <a href="https://www.linkedin.com/in/vanessa-valendhita" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest">
+          <a href="https://www.linkedin.com/in/vanessa-valendhita-santoso-94a70a309/" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest">
             LinkedIn
+          </a>
+          <a href="https://instagram.com/vanessavlnn" target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest">
+            Instagram
           </a>
           <a href="mailto:vanessavalendhita@gmail.com" className="text-text-secondary hover:text-primary transition-colors text-xs font-bold uppercase tracking-widest">
             Email

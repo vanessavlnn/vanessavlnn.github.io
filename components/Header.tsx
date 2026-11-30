@@ -151,7 +151,7 @@ const shortCut = [
   { name: "Home", link: "home" },
   { name: "About", link: "about" },
   { name: "Experience", link: "experience" },
-  { name: "Research", link: "research" },
   { name: "Projects", link: "projects" },
+  { name: "Research", link: "research" },
   { name: "Contacts", link: "contacts" },
 ]

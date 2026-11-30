@@ -10,7 +10,12 @@ export default function Hero() {
   const [deleting, setDeleting] = useState(false)
 
   const texts = useMemo(
-    () => ["Informatics Student", "ML & AI Explorer", "Software Developer"],
+    () => [
+      "Software Development",
+      "Web & Mobile Applications",
+      "Machine Learning",
+      "Creative Problem Solving",
+    ],
     [],
   )
 
@@ -81,8 +86,10 @@ export default function Hero() {
 
           <div className="max-w-xl mt-4">
             <p className="text-text-primary/85 text-base md:text-lg leading-relaxed font-medium">
-              An Informatics student exploring software development, machine learning, and creative
-              technology. Understand the problem &rarr; try an approach &rarr; build a solution.
+              I&apos;m an Informatics student who enjoys turning ideas into practical solutions
+              through code. From developing applications to exploring machine learning, I&apos;m
+              always curious about how technology can solve problems and create meaningful
+              experiences.
             </p>
           </div>
 
@@ -91,7 +98,7 @@ export default function Hero() {
               onClick={() => handleScroll("projects")}
               className="group cursor-pointer text-sm md:text-base font-bold bg-primary hover:bg-accent text-white px-8 py-4 rounded-xl flex flex-row items-center justify-center gap-3 hover:-translate-y-1.5 hover:scale-[1.02] hover:shadow-[0_8px_30px_rgb(37,63,70,0.2)] transition-all duration-300 ease-out"
             >
-              Explore Work
+              Explore My Work
               <svg
                 className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
@@ -163,14 +170,16 @@ export default function Hero() {
           <div className="absolute inset-0 bg-linear-to-tr from-thirdary to-background rounded-full scale-110 opacity-50 blur-2xl" />
 
           <div className="relative z-10 p-2 bg-foreground border border-border rounded-full shadow-2xl group">
-            <Image
-              src="/images/hero.png"
-              alt="Vanessa Valendhita Santoso"
-              width={400}
-              height={400}
-              className="rounded-full object-cover aspect-square floating grayscale hover:grayscale-0 group-hover:grayscale-0 transition-all duration-700 cursor-pointer"
-              priority
-            />
+            <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] rounded-full overflow-hidden floating">
+              <Image
+                src="/images/hero.jpeg"
+                alt="Vanessa Valendhita Santoso"
+                fill
+                className="object-cover object-top grayscale hover:grayscale-0 group-hover:grayscale-0 transition-all duration-700 cursor-pointer"
+                sizes="(max-width: 768px) 320px, 400px"
+                priority
+              />
+            </div>
           </div>
 
           <div className="absolute -bottom-10 md:-bottom-12 -left-4 md:-left-12 z-20 flex flex-col gap-3">
@@ -204,8 +213,8 @@ const socialMediaList = [
     ),
   },
   {
-    label: "LinkedIn (Dummy)",
-    href: "https://www.linkedin.com/in/vanessa-valendhita",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/vanessa-valendhita-santoso-94a70a309/",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
         <path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
@@ -213,7 +222,7 @@ const socialMediaList = [
     ),
   },
   {
-    label: "Instagram (Dummy)",
+    label: "Instagram",
     href: "https://instagram.com/vanessavlnn",
     icon: (
       <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
@@ -241,7 +250,7 @@ const quickStatsList = [
     ),
   },
   {
-    message: "Software & AI/ML Dev",
+    message: "Software · AI · Security",
     icon: (
       <svg className="w-5 md:w-6" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
         <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="m8 8-4 4 4 4m8 0 4-4-4-4m-2-3-4 14" />

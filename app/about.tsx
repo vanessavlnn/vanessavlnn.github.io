@@ -29,10 +29,10 @@ export default function About() {
             <Fade>
               <div className="relative z-10 p-2 bg-foreground border border-border rounded-3xl shadow-2xl overflow-hidden aspect-[4/5] w-full group transition-all duration-500 hover:shadow-[0_20px_40px_-5px_rgb(0,0,0,0.15)] dark:hover:shadow-[0_20px_40px_-5px_rgba(255,255,255,0.05)] hover:-translate-y-1">
                 <Image
-                  src="/images/hero.png"
+                  src="/images/about.jpeg"
                   alt="Vanessa Valendhita Santoso"
                   fill
-                  className="object-cover transition-all duration-700 scale-100 group-hover:scale-105 grayscale group-hover:grayscale-0 hover:grayscale-0"
+                  className="object-cover object-[50%_60%] transition-all duration-700 scale-100 group-hover:scale-105 grayscale group-hover:grayscale-0 hover:grayscale-0"
                   sizes="(max-width: 1024px) 100vw, 500px"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent opacity-60 group-hover:opacity-20 transition-opacity duration-500 rounded-3xl" />
@@ -49,13 +49,13 @@ export default function About() {
             <div className="flex flex-col">
               <Fade>
                 <h4 className="text-lg md:text-xl font-bold text-primary mb-4 flex items-center border-b border-border pb-4">
-                  Who Am I
+                  Who Am I?
                 </h4>
                 <p className="text-base text-text-primary/85 leading-relaxed font-medium">
-                  I&apos;m Vanessa Valendhita Santoso, an Informatics student at Universitas
-                  Multimedia Nusantara exploring software engineering, machine learning, computer
-                  vision, and creative technology — from full-stack web apps and Android to Unity
-                  games.
+                  I&apos;m Vanessa Valendhita Santoso, someone who enjoys learning by doing,
+                  experimenting with ideas, and challenging myself to understand things beyond the
+                  surface. I value curiosity, growth, and turning new knowledge into meaningful
+                  experiences.
                 </p>
               </Fade>
             </div>
@@ -66,9 +66,10 @@ export default function About() {
                   My Approach
                 </h4>
                 <p className="text-base text-text-primary/85 leading-relaxed font-medium">
-                  Learning is best when you&apos;re building something. I enjoy breaking down
-                  problems, experimenting with different approaches, and refining ideas through
-                  every iteration — because a project is shaped by the decisions behind it.
+                  I believe good solutions start with understanding the problem, not just choosing
+                  the technology. I approach challenges through structured thinking,
+                  experimentation, and continuous improvement, always looking for ways to make
+                  solutions better.
                 </p>
               </Fade>
             </div>
@@ -99,7 +100,7 @@ export default function About() {
                     Location
                   </span>
                   <span className="text-base font-semibold text-text-primary">
-                    Tangerang, Indonesia
+                    Cempaka Putih, Central Jakarta
                   </span>
                 </div>
               </FadeLeft>
@@ -109,9 +110,12 @@ export default function About() {
                   <span className="text-xs uppercase tracking-widest font-bold text-text-secondary mb-1">
                     Phone
                   </span>
-                  <span className="text-base font-semibold text-text-primary">
-                    +62 812-3456-7890
-                  </span>
+                  <a
+                    href="tel:+6287789190589"
+                    className="text-base font-semibold text-text-primary hover:text-accent transition-colors"
+                  >
+                    +62 877-8919-0589
+                  </a>
                 </div>
               </FadeLeft>
 
@@ -156,7 +160,7 @@ export default function About() {
       <Fade>
         <div className="mt-24 md:mt-32 pb-6 border-border">
           <ScrollVelocity
-            texts={["Hello I'm Vanessa", "Informatics · Build · Learn · Repeat"]}
+            texts={["Hello I'm Vanessa", "Software · AI & ML · Build & Iterate"]}
             velocity={velocity}
             className="font-black tracking-tighter text-border/80"
           />

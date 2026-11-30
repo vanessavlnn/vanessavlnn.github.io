@@ -186,19 +186,19 @@ export default function Contact() {
       <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
         <FadeDown delay={0.2}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {/* Google Maps Embed (UMN Campus Area) */}
+            {/* Google Maps Embed (Cempaka Putih Area, Central Jakarta) */}
             <div className="bg-foreground border border-border rounded-3xl overflow-hidden h-[400px] lg:h-auto min-h-[400px] shadow-xl hover:border-primary transition-colors duration-500 relative group">
               <div className="absolute top-4 left-4 z-10 bg-foreground/95 backdrop-blur-md px-4 py-2 rounded-xl border border-border shadow-lg pointer-events-none">
                 <p className="text-sm font-bold text-text-primary">
-                  📍 Universitas Multimedia Nusantara
+                  📍 Cempaka Putih Area
                 </p>
                 <p className="text-xs font-medium text-secondary-accent">
-                  Gading Serpong, Tangerang
+                  Central Jakarta, Indonesia
                 </p>
               </div>
               <iframe
-                title="Universitas Multimedia Nusantara Location"
-                src="https://maps.google.com/maps?q=-6.2568,106.6184&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                title="Cempaka Putih Area, Central Jakarta"
+                src="https://maps.google.com/maps?q=Kecamatan%20Cempaka%20Putih%2C%20Jakarta%20Pusat&t=&z=13&ie=UTF8&iwloc=&output=embed"
                 className="w-full h-full border-0 grayscale hover:grayscale-0 transition-all duration-700"
                 allowFullScreen
                 loading="lazy"
@@ -262,9 +262,9 @@ export default function Contact() {
                 </svg>
               </a>
 
-              {/* WhatsApp (Dummy) */}
+              {/* WhatsApp */}
               <a
-                href="https://wa.me/6281234567890"
+                href="https://wa.me/6287789190589"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group bg-foreground border border-border rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between hover:border-[#25D366] hover:bg-[#25D366]/5 transition-all duration-300 shadow-sm hover:shadow-md aspect-square sm:aspect-auto"
@@ -277,7 +277,7 @@ export default function Contact() {
                   </div>
                   <div className="hidden sm:block">
                     <h4 className="text-lg font-bold text-text-primary">WhatsApp</h4>
-                    <p className="text-sm font-medium text-secondary-accent">+62 812-3456-7890</p>
+                    <p className="text-sm font-medium text-secondary-accent">+62 877-8919-0589</p>
                   </div>
                 </div>
                 <svg className="hidden sm:block w-5 h-5 text-secondary-accent group-hover:text-[#25D366] group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -285,9 +285,9 @@ export default function Contact() {
                 </svg>
               </a>
 
-              {/* LinkedIn (Dummy) */}
+              {/* LinkedIn */}
               <a
-                href="https://www.linkedin.com/in/vanessa-valendhita"
+                href="https://www.linkedin.com/in/vanessa-valendhita-santoso-94a70a309/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group bg-foreground border border-border rounded-2xl p-4 sm:p-6 flex items-center justify-center sm:justify-between hover:border-[#0077b5] hover:bg-[#0077b5]/5 transition-all duration-300 shadow-sm hover:shadow-md aspect-square sm:aspect-auto"
@@ -310,7 +310,7 @@ export default function Contact() {
                 </svg>
               </a>
 
-              {/* Instagram (Dummy) */}
+              {/* Instagram */}
               <a
                 href="https://instagram.com/vanessavlnn"
                 target="_blank"

@@ -81,7 +81,6 @@ const techCategories: {
       { name: "Kotlin", svg: "./icons/kotlin.svg" },
       { name: "Java", svg: "./icons/java.svg" },
       { name: "C", svg: "./icons/c.svg" },
-      { name: "C++", svg: "./icons/cpp.svg" },
     ],
   },
   {
@@ -117,6 +116,7 @@ const techCategories: {
       { name: "Android Studio", svg: "./icons/androidstudio.svg" },
       { name: "VS Code", svg: "./icons/vscode.svg" },
       { name: "PostgreSQL", svg: "./icons/postgresql.svg" },
+      { name: "Supabase", svg: "./icons/supabase.svg" },
     ],
   },
 ]

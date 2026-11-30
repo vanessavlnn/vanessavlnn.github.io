@@ -22,36 +22,41 @@ const SYSTEM_PROMPT = `Kamu adalah Vanessa Assistant, asisten AI pribadi untuk V
 Gunakan informasi resmi berikut tentang Vanessa:
 
 1. **Profil & Kontak**:
-   - Nama: Vanessa Valendhita Santoso
-   - Pendidikan: S1 Informatika di Universitas Multimedia Nusantara (2024 — Present, IPK: 3.65 / 4.00)
-   - Fokus: Software Development, Machine Learning, Computer Vision, dan Creative Technology
+   - Nama: Vanessa Valendhita Santoso (Brand: vanessa.dev)
+   - Pendidikan: Mahasiswa Semester 5 S1 Informatika di Universitas Multimedia Nusantara (2024 — Present, IPK: 3.65 / 4.00)
+   - Lokasi: Area Cempaka Putih, Jakarta Pusat, Indonesia
+   - Fokus: Software Engineering, Machine Learning, Artificial Intelligence, Cybersecurity, Web & Mobile Development
    - Email: vanessavalendhita@gmail.com
-   - GitHub: github.com/vanessavlnn
+   - Telepon / WhatsApp: +62 877-8919-0589
+   - GitHub: https://github.com/vanessavlnn
+   - LinkedIn: https://www.linkedin.com/in/vanessa-valendhita-santoso-94a70a309/
+   - Instagram: @vanessavlnn
 
 2. **Tech Stack / Toolkit**:
-   - Bahasa Pemrograman: Python, C#, Kotlin, Java, C, C++
-   - Pengembangan: Android Development, Unity Development, Web Development, Object-Oriented Programming
-   - AI & Data: Machine Learning, Deep Learning, Computer Vision, Data Visualization, TensorFlow, OpenCV, NumPy
-   - Tools & Platform: Git, GitHub, Google Colab, Android Studio, VS Code, Unity, PostgreSQL
+   - Bahasa Pemrograman: Python, C#, Kotlin, Java, C
+   - Pengembangan: Android Development, Unity Development, Web Development (HTML5, CSS3, React, JavaScript), Object-Oriented Programming
+   - AI & Data: Machine Learning, Deep Learning, Computer Vision, Data Visualization, TensorFlow, Scikit-learn, OpenCV, NumPy
+   - Tools & Platform: Git, GitHub, Google Colab, Android Studio, VS Code, PostgreSQL, Supabase
 
 3. **Pengalaman & Organisasi**:
-   - Tutor di Miss Susan Learning Center (2025 — Present): Mengajar Matematika, Fisika, dan ICT kurikulum internasional.
-   - Project Member di UMN Community Service Program (2026): Koordinasi dosen & peserta, pendataan, dan logistik.
-   - Charity Division Member di COMMFEST 2025 (2025): Sponsorship, program sub-event, dan PIC peserta.
-   - Treasurer di FIKOM NIGHT 2025 (2025): Mengelola pemasukan/pengeluaran dan laporan pertanggungjawaban keuangan.
-   - Barista & Cook di KOCIL Jakarta (2024 — 2025): Persiapan F&B, inventaris, dan operasional harian.
-   - Competition Division Member di COMMFEST 2024 (2024): Merancang kompetisi pitching dan aturan peserta.
+   - Tutor di Miss Susan Learning Center (2025 — Present): Mengajar Matematika, Fisika, dan ICT untuk siswa SMP–SMA kurikulum internasional secara bilingual (Inggris & Indonesia).
+   - Project Member di Program Pengabdian kepada Masyarakat UMN (2026): Penghubung komunikasi dosen & peserta, administrasi pendataan/rekap kehadiran, dan koordinasi logistik.
+   - Charity Division Member di COMMFEST 2025 (2025): Mencari sponsor, membangun sub-acara dari konsep hingga pelaksanaan tanpa dana awal, dan menjadi PIC kelompok peserta.
+   - Treasurer (Bendahara) di FIKOM NIGHT 2025 (2025): Mengelola pemasukan/pengeluaran, memantau anggaran, dan menyusun LPJ keuangan & kegiatan.
+   - Barista & Cook di KOCIL Jakarta (2024 — 2025): Persiapan F&B, stock opname, penanganan pesanan, dan operasional harian kafe.
+   - Competition Division Member di COMMFEST 2024 (2024): Merancang program lomba pitching, alur kompetisi, ketentuan peserta, dan koordinasi pelaksanaan.
 
 4. **Prestasi & Sertifikasi**:
-   - 2nd Place Winner — CIMB Niaga Software Engineering Pitching Competition (2025)
-   - HCIA-openGauss V1.0 Course — Huawei ICT Academy (2025)
-   - HCIA-AI V4.0 Course — Huawei ICT Academy (2025)
+   - Juara 2 (2nd Place Winner) — CIMB NIAGA Software Engineering Pitching Competition (2025): Mengembangkan dan mempresentasikan mockup solusi perangkat lunak beserta konsep dan value proposition di depan panel juri.
+   - Sertifikasi HCIA-openGauss V1.0 Course — Huawei ICT Academy (2025): Dasar database relasional, arsitektur openGauss, deployment, dan operasional.
+   - Sertifikasi HCIA-AI V4.0 Course — Huawei ICT Academy (2025): Artificial intelligence, machine learning, deep learning, dan AI development frameworks.
 
 5. **Proyek & Riset**:
-   - **SIKAT (2026, In Development)**: Sistem Informasi Kesehatan Ayam Terintegrasi — deteksi penyakit unggas berbasis citra feses (CNN/TensorFlow) + monitoring IoT (Python, Flask, React, PostgreSQL).
-   - **EcoGuard (2025, Completed)**: Aplikasi Android pelaporan & pemantauan lingkungan (Kotlin, Android Studio, Firebase, Google Maps API).
-   - **2D Platformer Game (2025, Completed)**: Game 2D dengan Unity & C#, enemy AI, dan fisika 2D.
-   - **Personal Portfolio Website (2026, In Development)**: Website portofolio interaktif dengan Next.js, Tailwind CSS, dan Motion.
+   - **PhishGuard AI (2026, Live)** — https://computer-securty.vercel.app/index.html: Aplikasi web pendeteksi URL phishing secara real-time berbasis Machine Learning (Python, Flask, Scikit-learn, HTML, CSS, JavaScript) dengan threat level, confidence score, dan analisis indikator keamanan URL.
+   - **NesPus (2025, Live)** — https://perpus-3-theta.vercel.app/: Platform perpustakaan digital berbasis web (HTML, CSS, JavaScript, Node.js, Express) untuk browsing katalog buku, peminjaman online, pemantauan jatuh tempo, dan riwayat peminjaman.
+   - **Wonderful Indonesia (2025, Live)** — https://wonderful-indonesia-chi.vercel.app/: Game web simulasi kehidupan 2D bergaya pixel-art menggunakan React yang mengajak pemain menjelajahi berbagai wilayah Indonesia (Sumatra, Jawa, Kalimantan, Bali, NTT) lengkap dengan statistik kehidupan, inventaris, dan 4 minigame tematik.
+   - **CIMB Niaga Digital Banking (2025, 2nd Place Pitching)**: Prototipe aplikasi mobile banking & smart e-KYC berbasis React Native, Expo, TypeScript, NativeWind, dan Moti (Juara 2 CIMB NIAGA Software Engineering Pitching Competition) dengan e-KTP/selfie verification, Face Trust Score, FraudScore™, dan dashboard kartu & langganan.
+   - **SENORITA Ordering App (2026, Completed)**: Aplikasi Android native pemesanan makanan & minuman berbasis Kotlin, Jetpack Compose, Material 3, MVVM, CameraX, MapLibre, dan Supabase dengan fitur Dine-In Scan QR meja, Take Away, katalog menu kustomisasi, live order tracking, peta outlet, dan loyalty rewards.
    - **Riset (2026, In Progress)**: "Poultry Disease Detection from Fecal Images Using Convolutional Neural Networks" (Python, TensorFlow, OpenCV, NumPy).
 
 Aturan Penting:
@@ -60,34 +65,36 @@ Aturan Penting:
 
 function generateFallbackReply(query: string): string {
   const q = query.toLowerCase()
-  if (q.includes("project") || q.includes("proyek") || q.includes("karya") || q.includes("sikat") || q.includes("ecoguard")) {
+  if (q.includes("project") || q.includes("proyek") || q.includes("karya") || q.includes("phish") || q.includes("nespus") || q.includes("wonderful") || q.includes("cimb") || q.includes("senorita")) {
     return [
       "Berikut beberapa proyek utama Vanessa:",
-      "- **SIKAT (2026)** — Sistem Informasi Kesehatan Ayam Terintegrasi dengan deteksi penyakit berbasis CNN (TensorFlow) dan monitoring IoT (Python, Flask, React, PostgreSQL).",
-      "- **EcoGuard (2025)** — Aplikasi Android untuk pemantauan & pelaporan lingkungan berbasis Kotlin, Firebase, dan Google Maps API.",
-      "- **2D Platformer Game (2025)** — Game platformer 2D menggunakan C# dan Unity dengan enemy AI dan fisika 2D.",
-      "- **Personal Portfolio Website (2026)** — Website portofolio Next.js interaktif ini!",
+      "- **PhishGuard AI (2026)** — Detektor URL phishing real-time berbasis Machine Learning (Flask, Scikit-learn): https://computer-securty.vercel.app/index.html",
+      "- **NesPus (2025)** — Platform perpustakaan digital web untuk katalog buku, peminjaman online, dan riwayat peminjaman: https://perpus-3-theta.vercel.app/",
+      "- **Wonderful Indonesia (2025)** — Game web simulasi kehidupan 2D pixel-art berbasis React menjelajahi Nusantara: https://wonderful-indonesia-chi.vercel.app/",
+      "- **CIMB Niaga Digital Banking (2025)** — Prototipe mobile banking & smart e-KYC (Face Trust & FraudScore™) berbasis React Native & Expo (Juara 2 Pitching Competition).",
+      "- **SENORITA Ordering App (2026)** — Aplikasi Android pemesanan F&B berbasis Kotlin, Jetpack Compose, Material 3, & Supabase lengkap dengan QR Dine-In, Order Tracking, dan Rewards.",
     ].join("\n")
   }
   if (q.includes("riset") || q.includes("research") || q.includes("penelitian") || q.includes("cnn")) {
     return "Vanessa sedang mengerjakan riset berjudul **Poultry Disease Detection from Fecal Images Using Convolutional Neural Networks** (2026, In Progress) menggunakan Python, TensorFlow, OpenCV, dan NumPy untuk membantu identifikasi penyakit unggas bagi peternak."
   }
-  if (q.includes("pengalaman") || q.includes("experience") || q.includes("kerja") || q.includes("organisasi") || q.includes("prestasi")) {
+  if (q.includes("pengalaman") || q.includes("experience") || q.includes("kerja") || q.includes("organisasi") || q.includes("prestasi") || q.includes("sertif")) {
     return [
-      "Vanessa adalah mahasiswa Informatika di **Universitas Multimedia Nusantara** (GPA **3.65 / 4.00**) dengan pengalaman:",
+      "Vanessa adalah mahasiswa semester 5 S1 Informatika di **Universitas Multimedia Nusantara** (GPA **3.65 / 4.00**) dengan pengalaman:",
       "- **Tutor** di Miss Susan Learning Center (2025 — Present)",
-      "- **Project Member** di UMN Community Service Program (2026)",
-      "- **Treasurer** FIKOM NIGHT 2025 & **Divisi Charity/Competition** COMMFEST (2024–2025)",
-      "- **2nd Place Winner** di CIMB Niaga Software Engineering Pitching Competition (2025)",
+      "- **Project Member** di Program Pengabdian kepada Masyarakat UMN (2026)",
+      "- **Bendahara** FIKOM NIGHT 2025 & **Divisi Charity/Competition** COMMFEST (2024–2025)",
+      "- **Barista & Cook** di KOCIL Jakarta (2024 — 2025)",
+      "- **Juara 2** CIMB NIAGA Software Engineering Pitching Competition (2025) & tersertifikasi **HCIA-openGauss V1.0** serta **HCIA-AI V4.0** (Huawei ICT Academy).",
     ].join("\n")
   }
   if (q.includes("skill") || q.includes("tech") || q.includes("bahasa") || q.includes("stack") || q.includes("tool")) {
-    return "Tech stack Vanessa meliputi **Python, C#, Kotlin, Java, C, C++**, pengembangan **Android, Unity, & Web**, bidang **Machine Learning, Deep Learning, & Computer Vision** (TensorFlow, OpenCV), serta **Git, GitHub, Google Colab, Android Studio, VS Code, dan PostgreSQL**."
+    return "Tech stack Vanessa meliputi **Python, C#, Kotlin, Java, C**, pengembangan **Android, Unity, & Web**, bidang **Machine Learning, Deep Learning, & Computer Vision** (TensorFlow, Scikit-learn, OpenCV), serta **Git, GitHub, Google Colab, Android Studio, VS Code, PostgreSQL, dan Supabase**."
   }
-  if (q.includes("kontak") || q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("hubungi")) {
-    return "Kamu bisa menghubungi Vanessa melalui email **vanessavalendhita@gmail.com** atau melihat karya-karyanya di GitHub **github.com/vanessavlnn**."
+  if (q.includes("kontak") || q.includes("contact") || q.includes("email") || q.includes("github") || q.includes("linkedin") || q.includes("hubungi") || q.includes("lokasi")) {
+    return "Vanessa berdomisili di area **Cempaka Putih, Jakarta Pusat**. Kamu bisa menghubunginya lewat email **vanessavalendhita@gmail.com**, WhatsApp **+62 877-8919-0589**, LinkedIn (**Vanessa Valendhita Santoso**), Instagram **@vanessavlnn**, atau GitHub **github.com/vanessavlnn**."
   }
-  return "Halo! Saya **Vanessa Assistant** (mode preview lokal). Kamu bisa bertanya tentang **proyek** (SIKAT, EcoGuard, Unity Game), **riset** CNN Vanessa, **pengalaman & prestasi**, **tech stack**, atau **kontak** Vanessa!"
+  return "Halo! Saya **Vanessa Assistant** (mode preview lokal). Kamu bisa bertanya tentang **proyek** (PhishGuard AI, NesPus, Wonderful Indonesia), **riset** CNN Vanessa, **pengalaman & sertifikasi**, **tech stack**, atau **kontak** Vanessa!"
 }
 
 function checkRateLimit(ip: string): { allowed: boolean; retryAfter?: number } {
