@@ -170,7 +170,7 @@ export default function Hero() {
           <div className="absolute inset-0 bg-linear-to-tr from-thirdary to-background rounded-full scale-110 opacity-50 blur-2xl" />
 
           <div className="relative z-10 p-2 bg-foreground border border-border rounded-full shadow-2xl group">
-            <div className="relative w-[300px] h-[300px] sm:w-[360px] sm:h-[360px] lg:w-[400px] lg:h-[400px] rounded-full overflow-hidden floating">
+            <div className="relative w-[18.75rem] h-[18.75rem] sm:w-[22.5rem] sm:h-[22.5rem] lg:w-[25rem] lg:h-[25rem] rounded-full overflow-hidden floating">
               <Image
                 src="/images/hero.jpeg"
                 alt="Vanessa Valendhita Santoso"

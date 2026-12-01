@@ -162,14 +162,14 @@ export default function Project() {
         <div className="flex w-max animate-infinite-scroll hover:[animation-play-state:paused]">
           <div className="flex gap-6 px-3">
             {projectList.map((project) => (
-              <div key={`mobile1-${project.index}`} className="w-[85vw] sm:w-[400px] flex-shrink-0">
+              <div key={`mobile1-${project.index}`} className="w-[85vw] sm:w-[25rem] flex-shrink-0">
                 {renderCard(project, "mobile1")}
               </div>
             ))}
           </div>
           <div className="flex gap-6 px-3">
             {projectList.map((project) => (
-              <div key={`mobile2-${project.index}`} className="w-[85vw] sm:w-[400px] flex-shrink-0">
+              <div key={`mobile2-${project.index}`} className="w-[85vw] sm:w-[25rem] flex-shrink-0">
                 {renderCard(project, "mobile2")}
               </div>
             ))}

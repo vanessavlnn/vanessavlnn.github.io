@@ -70,6 +70,13 @@ html {
   scroll-behavior: smooth;
   background-color: var(--background);
   color: var(--text-primary);
+  font-size: 92%;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 90%;
+  }
 }
 
 body {

@@ -341,7 +341,7 @@ export default function Contact() {
         <FadeDown delay={0.2}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Google Maps Embed (Cempaka Putih Area, Central Jakarta) */}
-            <div className="bg-foreground border border-border rounded-3xl overflow-hidden h-[400px] lg:h-auto min-h-[400px] shadow-xl hover:border-primary transition-colors duration-500 relative group">
+            <div className="bg-foreground border border-border rounded-3xl overflow-hidden h-[25rem] lg:h-auto min-h-[25rem] shadow-xl hover:border-primary transition-colors duration-500 relative group">
               <div className="absolute top-4 left-4 z-10 bg-foreground/95 backdrop-blur-md px-4 py-2 rounded-xl border border-border shadow-lg pointer-events-none">
                 <p className="text-sm font-bold text-text-primary">
                   📍 Cempaka Putih Area
