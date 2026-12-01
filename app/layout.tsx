@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Poppins } from "next/font/google"
 import "../styles/globals.css"
 import PageLoader from "@/components/PageLoader"
+import { getSiteUrl } from "@/lib/site-url"
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -10,7 +11,7 @@ const poppins = Poppins({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL || "https://vanessavlnn.github.io"),
+  metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Vanessa Valendhita Santoso | Portfolio",
     template: "%s | Vanessa Portfolio",

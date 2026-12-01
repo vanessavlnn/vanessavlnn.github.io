@@ -287,13 +287,23 @@ function checkRateLimit(ip: string): { allowed: boolean; retryAfter?: number } {
 }
 
 function isOriginAllowed(req: NextRequest): boolean {
-  const host = req.headers.get("host") || req.nextUrl.host
-  const origin = req.headers.get("origin")
+  const allowedHosts = new Set<string>()
 
+  const hostHeader = req.headers.get("host")?.trim()
+  if (hostHeader) allowedHosts.add(hostHeader.toLowerCase())
+
+  const forwardedHost = req.headers.get("x-forwarded-host")?.split(",")[0]?.trim()
+  if (forwardedHost) allowedHosts.add(forwardedHost.toLowerCase())
+
+  if (req.nextUrl.host) allowedHosts.add(req.nextUrl.host.toLowerCase())
+
+  if (allowedHosts.size === 0) return true
+
+  const origin = req.headers.get("origin")
   if (origin) {
     try {
-      const originHost = new URL(origin).host
-      if (originHost !== host) {
+      const originHost = new URL(origin).host.toLowerCase()
+      if (!allowedHosts.has(originHost)) {
         return false
       }
     } catch {
@@ -304,8 +314,8 @@ function isOriginAllowed(req: NextRequest): boolean {
   const referer = req.headers.get("referer")
   if (referer) {
     try {
-      const refererHost = new URL(referer).host
-      if (refererHost !== host) {
+      const refererHost = new URL(referer).host.toLowerCase()
+      if (!allowedHosts.has(refererHost)) {
         return false
       }
     } catch {
