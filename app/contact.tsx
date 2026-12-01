@@ -1,5 +1,5 @@
 "use client"
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, useCallback } from "react"
 import AlertMessage from "@/components/Alert"
 import FadeDown from "@/components/animations/FadeDown"
 import ReactMarkdown from "react-markdown"
@@ -11,12 +11,41 @@ interface ChatMessage {
   id: string
   sender: "user" | "bot"
   text: string
-  timestamp: Date
+  timestamp: string
+}
+
+const CHAT_STORAGE_KEY = "vanessa_portfolio_chat_v2"
+const MAX_STORED_MESSAGES = 30
+const MAX_INPUT_LENGTH = 1000
+
+const QUICK_PROMPTS = [
+  "Apa saja project unggulan Vanessa?",
+  "Jelaskan 3 riset akademik Vanessa",
+  "Pengalaman kerja, organisasi & sertifikasi?",
+  "Tell me about Vanessa's skills & contact",
+]
+
+function createWelcomeMessage(): ChatMessage {
+  return {
+    id: "welcome-msg",
+    sender: "bot",
+    text: "Halo! Saya **Vanessa Assistant**, asisten AI untuk portofolio **Vanessa Valendhita Santoso**. Pilih pertanyaan cepat di bawah atau tanyakan apa saja mengenai proyek, riset, pengalaman, sertifikasi, maupun kontak Vanessa!",
+    timestamp: new Date().toISOString(),
+  }
+}
+
+function formatMessageTime(iso: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ""
+  return date.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit",
+  })
 }
 
 export default function Contact() {
   const [alert, setAlert] = useState<{ type: AlertType; message: string; show: boolean }>({
-    type: "success",
+    type: "info",
     message: "",
     show: false,
   })
@@ -26,113 +55,188 @@ export default function Contact() {
   const [chatInput, setChatInput] = useState("")
   const [chatMessages, setChatMessages] = useState<ChatMessage[]>([])
   const [isChatLoading, setIsChatLoading] = useState(false)
+  const [isStreaming, setIsStreaming] = useState(false)
+
   const chatEndRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const abortControllerRef = useRef<AbortController | null>(null)
+  const hasHydratedStorageRef = useRef(false)
+  const alertTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
-  const scrollToBottom = () => {
+  const showToast = useCallback((type: AlertType, message: string) => {
+    setAlert({ type, message, show: true })
+    if (alertTimerRef.current) clearTimeout(alertTimerRef.current)
+    alertTimerRef.current = setTimeout(() => {
+      setAlert((prev) => ({ ...prev, show: false }))
+    }, 3500)
+  }, [])
+
+  const scrollToBottom = useCallback(() => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }
+  }, [])
 
-  const setInitialWelcomeMessage = () => {
-    setChatMessages([
-      {
-        id: "welcome-msg",
-        sender: "bot",
-        text: "Halo! Saya adalah asisten AI Vanessa. Ada yang bisa saya bantu terkait portofolio, pengalaman, riset, atau project Vanessa?",
-        timestamp: new Date(),
-      },
-    ])
-  }
-
+  // Hydrate chat history from browser localStorage (client-only, zero DB call)
   useEffect(() => {
-    const loadChatHistory = async () => {
-      try {
-        const res = await fetch("/api/chat/messages")
-        if (res.ok) {
-          const data = await res.json()
-          if (data.success && Array.isArray(data.messages) && data.messages.length > 0) {
-            setChatMessages(
-              data.messages.map((msg: { id: string; sender: "user" | "bot"; text: string; timestamp: string }) => ({
-                id: msg.id,
-                sender: msg.sender,
-                text: msg.text,
-                timestamp: new Date(msg.timestamp),
-              })),
-            )
+    try {
+      const saved = window.localStorage.getItem(CHAT_STORAGE_KEY)
+      if (saved) {
+        const parsed = JSON.parse(saved)
+        if (Array.isArray(parsed) && parsed.length > 0) {
+          const valid = parsed.filter(
+            (m): m is ChatMessage =>
+              m &&
+              typeof m.id === "string" &&
+              (m.sender === "user" || m.sender === "bot") &&
+              typeof m.text === "string" &&
+              typeof m.timestamp === "string",
+          )
+          if (valid.length > 0) {
+            hasHydratedStorageRef.current = true
+            setChatMessages(valid.slice(-MAX_STORED_MESSAGES))
             return
           }
         }
-      } catch (err) {
-        console.error("Failed to load chat history:", err)
       }
-      setInitialWelcomeMessage()
+    } catch {
+      // Ignore private-mode / corrupted storage errors
     }
-
-    loadChatHistory()
+    hasHydratedStorageRef.current = true
+    setChatMessages([createWelcomeMessage()])
   }, [])
 
-  const handleClearChat = async () => {
+  // Persist non-empty chat messages to localStorage
+  useEffect(() => {
+    if (!hasHydratedStorageRef.current || chatMessages.length === 0) return
     try {
-      await fetch("/api/chat/messages", { method: "DELETE" })
-    } catch (err) {
-      console.error("Failed to clear chat history:", err)
+      const toStore = chatMessages
+        .filter((m) => m.text.trim().length > 0)
+        .slice(-MAX_STORED_MESSAGES)
+      window.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(toStore))
+    } catch {
+      // Ignore storage quota / private mode errors
     }
-    setInitialWelcomeMessage()
-  }
+  }, [chatMessages])
+
+  // Lock background scroll & handle Escape key while chat modal is open
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpenChat(false)
+    }
+
+    if (isOpenChat) {
+      document.body.style.overflow = "hidden"
+      window.addEventListener("keydown", handleKeyDown)
+      if (window.innerWidth >= 768) {
+        setTimeout(() => inputRef.current?.focus(), 180)
+      }
+    } else {
+      document.body.style.overflow = "unset"
+    }
+
+    return () => {
+      document.body.style.overflow = "unset"
+      window.removeEventListener("keydown", handleKeyDown)
+    }
+  }, [isOpenChat])
+
+  // Cleanup active stream / timers on unmount
+  useEffect(() => {
+    return () => {
+      abortControllerRef.current?.abort()
+      if (alertTimerRef.current) clearTimeout(alertTimerRef.current)
+    }
+  }, [])
 
   useEffect(() => {
     if (isOpenChat) {
       scrollToBottom()
     }
-  }, [chatMessages, isOpenChat])
+  }, [chatMessages, isOpenChat, isChatLoading, scrollToBottom])
 
-  const handleSendChat = async (e: React.FormEvent) => {
-    e.preventDefault()
-    if (!chatInput.trim()) return
+  const handleClearChat = () => {
+    abortControllerRef.current?.abort()
+    abortControllerRef.current = null
+    setIsChatLoading(false)
+    setIsStreaming(false)
+    const fresh = [createWelcomeMessage()]
+    setChatMessages(fresh)
+    try {
+      window.localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(fresh))
+    } catch {
+      // ignore storage errors
+    }
+    showToast("info", "Riwayat percakapan telah dimulai ulang.")
+  }
 
-    const userText = chatInput.trim()
+  const sendMessageText = async (rawText: string) => {
+    const userText = rawText.trim()
+    if (!userText || isChatLoading || isStreaming) return
+
+    const nowIso = new Date().toISOString()
     const userMsg: ChatMessage = {
-      id: Date.now().toString(),
+      id: `user-${Date.now()}`,
       sender: "user",
       text: userText,
-      timestamp: new Date(),
+      timestamp: nowIso,
     }
 
-    const historyMessages = chatMessages.filter((msg) => msg.id !== "welcome-msg")
-    const history = historyMessages.map((msg) => ({
-      role: msg.sender === "user" ? ("user" as const) : ("assistant" as const),
-      content: msg.text,
-    }))
+    const history = chatMessages
+      .filter((msg) => msg.id !== "welcome-msg" && msg.text.trim().length > 0)
+      .slice(-10)
+      .map((msg) => ({
+        role: msg.sender === "user" ? ("user" as const) : ("assistant" as const),
+        content: msg.text,
+      }))
 
     setChatMessages((prev) => [...prev, userMsg])
     setChatInput("")
     setIsChatLoading(true)
+
+    const controller = new AbortController()
+    abortControllerRef.current = controller
+
+    const botMsgId = `bot-${Date.now() + 1}`
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ text: userText, history }),
+        signal: controller.signal,
       })
 
       if (!response.ok) {
         const contentType = response.headers.get("Content-Type") || ""
+        let errorMessage = "Gagal terhubung ke asisten AI. Silakan coba lagi sebentar."
         if (contentType.includes("application/json")) {
           const data = await response.json()
-          throw new Error(data.message || "Terjadi kesalahan pada server AI.")
+          if (data?.message) errorMessage = data.message
         }
-        throw new Error("Gagal terhubung ke server AI.")
+        if (response.status === 429) {
+          showToast("warning", errorMessage)
+        }
+        setChatMessages((prev) => [
+          ...prev,
+          {
+            id: botMsgId,
+            sender: "bot",
+            text: errorMessage,
+            timestamp: new Date().toISOString(),
+          },
+        ])
+        return
       }
 
       setIsChatLoading(false)
+      setIsStreaming(true)
 
-      const botMsgId = (Date.now() + 1).toString()
       setChatMessages((prev) => [
         ...prev,
         {
           id: botMsgId,
           sender: "bot",
           text: "",
-          timestamp: new Date(),
+          timestamp: new Date().toISOString(),
         },
       ])
 
@@ -143,7 +247,16 @@ export default function Contact() {
       if (reader) {
         while (true) {
           const { done, value } = await reader.read()
-          if (done) break
+          if (done) {
+            const tail = decoder.decode()
+            if (tail) {
+              botText += tail
+              setChatMessages((prev) =>
+                prev.map((msg) => (msg.id === botMsgId ? { ...msg, text: botText } : msg)),
+              )
+            }
+            break
+          }
 
           botText += decoder.decode(value, { stream: true })
           setChatMessages((prev) =>
@@ -151,21 +264,62 @@ export default function Contact() {
           )
         }
       }
+
+      if (!botText.trim()) {
+        setChatMessages((prev) =>
+          prev.map((msg) =>
+            msg.id === botMsgId
+              ? {
+                  ...msg,
+                  text: "Maaf, saya belum bisa memproses respons saat ini. Silakan coba tanyakan lagi.",
+                }
+              : msg,
+          ),
+        )
+      }
     } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return
+      }
       console.error("Chat error:", error)
-      setChatMessages((prev) => [
-        ...prev,
-        {
-          id: (Date.now() + 1).toString(),
-          sender: "bot",
-          text: "Maaf, terjadi kesalahan koneksi atau server AI.",
-          timestamp: new Date(),
-        },
-      ])
+      setChatMessages((prev) => {
+        const hasBotBubble = prev.some((m) => m.id === botMsgId)
+        if (hasBotBubble) {
+          return prev.map((msg) =>
+            msg.id === botMsgId && !msg.text.trim()
+              ? {
+                  ...msg,
+                  text: "Maaf, koneksi terputus sementara. Silakan coba kirim pesan lagi.",
+                }
+              : msg,
+          )
+        }
+        return [
+          ...prev,
+          {
+            id: botMsgId,
+            sender: "bot",
+            text: "Maaf, terjadi gangguan koneksi ke server AI. Silakan coba lagi sebentar.",
+            timestamp: new Date().toISOString(),
+          },
+        ]
+      })
     } finally {
       setIsChatLoading(false)
+      setIsStreaming(false)
+      if (abortControllerRef.current === controller) {
+        abortControllerRef.current = null
+      }
     }
   }
+
+  const handleSendChat = async (e: React.FormEvent) => {
+    e.preventDefault()
+    await sendMessageText(chatInput)
+  }
+
+  const isBusy = isChatLoading || isStreaming
+  const showQuickPrompts = chatMessages.length <= 1 && !isBusy
 
   return (
     <section
@@ -363,42 +517,48 @@ export default function Contact() {
 
       {/* Chatbot Modal Overlay */}
       <div
-        className={`fixed inset-0 z-50 flex items-center justify-center p-0 transition-all duration-500 ${
+        role="dialog"
+        aria-modal={isOpenChat}
+        aria-label="Vanessa AI Assistant"
+        className={`fixed inset-0 z-50 flex items-center justify-center p-0 md:p-6 transition-all duration-300 ${
           isOpenChat ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
         }`}
       >
         <div
-          className={`absolute inset-0 bg-background/90 backdrop-blur-xl transition-opacity duration-500 ${
+          className={`absolute inset-0 bg-background/85 backdrop-blur-md transition-opacity duration-300 ${
             isOpenChat ? "opacity-100" : "opacity-0"
           }`}
           onClick={() => setIsOpenChat(false)}
         />
 
         <div
-          className={`bg-background w-full h-[100dvh] shadow-2xl z-10 flex flex-col transition-all duration-500 transform ${
-            isOpenChat ? "translate-y-0 scale-100 opacity-100" : "translate-y-12 scale-95 opacity-0"
+          className={`bg-background w-full h-[100dvh] md:max-w-3xl md:h-[82vh] md:rounded-3xl md:border md:border-border shadow-2xl z-10 flex flex-col overflow-hidden transition-all duration-300 transform ${
+            isOpenChat ? "translate-y-0 scale-100 opacity-100" : "translate-y-8 scale-95 opacity-0"
           }`}
         >
           {/* Header */}
-          <div className="flex justify-between items-center p-4 md:p-6 border-b border-border bg-foreground relative z-20">
+          <div className="flex justify-between items-center px-4 py-3.5 md:px-6 md:py-4 border-b border-border bg-foreground relative z-20 shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-black">
+              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-black text-sm shadow-sm">
                 AI
               </div>
               <div>
-                <h3 className="text-lg font-black text-text-primary tracking-tight leading-none">
+                <h3 className="text-base md:text-lg font-black text-text-primary tracking-tight leading-none">
                   Vanessa Assistant
                 </h3>
-                <span className="text-xs text-secondary-accent font-bold flex items-center gap-1 mt-1">
-                  <span className="w-2 h-2 rounded-full bg-secondary-accent block animate-pulse" /> Online
+                <span className="text-xs text-secondary-accent font-bold flex items-center gap-1.5 mt-1">
+                  <span className="w-2 h-2 rounded-full bg-secondary-accent block animate-pulse" />
+                  Online · Powered by Gemini
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-2">
               <button
+                type="button"
                 onClick={handleClearChat}
                 className="cursor-pointer text-text-secondary hover:text-accent transition-colors p-2 bg-thirdary rounded-full"
                 title="Hapus / Mulai Baru"
+                aria-label="Hapus riwayat chat"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -410,9 +570,11 @@ export default function Contact() {
                 </svg>
               </button>
               <button
+                type="button"
                 onClick={() => setIsOpenChat(false)}
                 className="cursor-pointer text-text-secondary hover:text-primary transition-colors p-2 bg-thirdary rounded-full"
-                title="Tutup"
+                title="Tutup (Esc)"
+                aria-label="Tutup jendela chat"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -422,42 +584,58 @@ export default function Contact() {
           </div>
 
           {/* Chat Messages */}
-          <div className="flex-1 overflow-y-auto p-4 md:p-6 scroll-smooth custom-scrollbar bg-background flex flex-col items-center">
-            <div className="w-full max-w-4xl flex flex-col gap-4 pb-4">
+          <div className="flex-1 overflow-y-auto p-4 md:p-6 scroll-smooth custom-scrollbar bg-background">
+            <div className="w-full flex flex-col gap-4 pb-2">
               {chatMessages.map((msg) => (
                 <div
                   key={msg.id}
                   className={`flex w-full ${msg.sender === "user" ? "justify-end" : "justify-start"}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl px-5 py-3 ${
+                    className={`max-w-[88%] sm:max-w-[82%] rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 ${
                       msg.sender === "user"
-                        ? "bg-primary text-white rounded-tr-sm"
+                        ? "bg-primary text-white rounded-tr-sm shadow-sm"
                         : "bg-foreground border border-border text-text-primary rounded-tl-sm shadow-sm"
                     }`}
                   >
                     {msg.sender === "user" ? (
-                      <p className="text-sm font-medium leading-relaxed whitespace-pre-wrap">
+                      <p className="text-sm font-medium leading-relaxed whitespace-pre-wrap break-words">
                         {msg.text}
                       </p>
                     ) : (
-                      <div className="text-sm font-medium leading-relaxed prose prose-sm max-w-none overflow-hidden">
+                      <div className="text-sm font-medium leading-relaxed break-words overflow-hidden">
                         <ReactMarkdown
                           remarkPlugins={[remarkGfm]}
                           components={{
                             p: ({ ...props }) => <p className="mb-2 last:mb-0" {...props} />,
+                            h1: ({ ...props }) => (
+                              <h4 className="font-bold text-text-primary text-base mt-3 mb-1.5 first:mt-0" {...props} />
+                            ),
+                            h2: ({ ...props }) => (
+                              <h4 className="font-bold text-text-primary text-sm mt-3 mb-1.5 first:mt-0" {...props} />
+                            ),
+                            h3: ({ ...props }) => (
+                              <h4 className="font-bold text-text-primary text-sm mt-2.5 mb-1 first:mt-0" {...props} />
+                            ),
                             strong: ({ ...props }) => (
                               <strong className="font-bold text-text-primary" {...props} />
                             ),
                             ul: ({ ...props }) => (
-                              <ul className="list-disc ml-4 mb-2 space-y-1" {...props} />
+                              <ul className="list-disc ml-4 mb-2 space-y-1.5" {...props} />
                             ),
                             ol: ({ ...props }) => (
-                              <ol className="list-decimal ml-4 mb-2 space-y-1" {...props} />
+                              <ol className="list-decimal ml-4 mb-2 space-y-1.5" {...props} />
+                            ),
+                            hr: ({ ...props }) => <hr className="my-3 border-border" {...props} />,
+                            code: ({ ...props }) => (
+                              <code
+                                className="bg-thirdary px-1.5 py-0.5 rounded text-xs font-mono text-text-primary"
+                                {...props}
+                              />
                             ),
                             a: ({ ...props }) => (
                               <a
-                                className="text-text-primary underline hover:opacity-80 font-bold"
+                                className="text-accent underline hover:text-primary font-semibold break-all transition-colors"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 {...props}
@@ -471,30 +649,49 @@ export default function Contact() {
                     )}
                     <span
                       className={`text-[10px] uppercase font-bold tracking-wider mt-2 block ${
-                        msg.sender === "user" ? "text-background/70" : "text-text-secondary/70"
+                        msg.sender === "user" ? "text-white/70" : "text-text-secondary/70"
                       }`}
                     >
-                      {msg.timestamp.toLocaleTimeString("id-ID", {
-                        hour: "2-digit",
-                        minute: "2-digit",
-                      })}
+                      {formatMessageTime(msg.timestamp)}
                     </span>
                   </div>
                 </div>
               ))}
+
+              {/* Quick Question Starter Chips */}
+              {showQuickPrompts && (
+                <div className="pt-2">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-secondary-accent block mb-2.5">
+                    Pertanyaan Cepat
+                  </span>
+                  <div className="flex flex-wrap gap-2">
+                    {QUICK_PROMPTS.map((prompt) => (
+                      <button
+                        key={prompt}
+                        type="button"
+                        onClick={() => void sendMessageText(prompt)}
+                        className="cursor-pointer text-left text-xs font-semibold px-3.5 py-2 rounded-xl bg-foreground border border-border text-text-primary hover:border-primary hover:bg-thirdary/70 transition-all duration-200"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {isChatLoading && (
                 <div className="flex w-full justify-start">
-                  <div className="max-w-[85%] bg-background border border-text-secondary/10 rounded-2xl rounded-tl-sm px-5 py-4 shadow-sm flex gap-1.5 items-center">
+                  <div className="max-w-[85%] bg-foreground border border-border rounded-2xl rounded-tl-sm px-5 py-4 shadow-sm flex gap-1.5 items-center">
                     <div
-                      className="w-2 h-2 rounded-full bg-text-secondary/40 animate-bounce"
+                      className="w-2 h-2 rounded-full bg-secondary-accent animate-bounce"
                       style={{ animationDelay: "0ms" }}
                     />
                     <div
-                      className="w-2 h-2 rounded-full bg-text-secondary/40 animate-bounce"
+                      className="w-2 h-2 rounded-full bg-secondary-accent animate-bounce"
                       style={{ animationDelay: "150ms" }}
                     />
                     <div
-                      className="w-2 h-2 rounded-full bg-text-secondary/40 animate-bounce"
+                      className="w-2 h-2 rounded-full bg-secondary-accent animate-bounce"
                       style={{ animationDelay: "300ms" }}
                     />
                   </div>
@@ -505,20 +702,23 @@ export default function Contact() {
           </div>
 
           {/* Chat Input */}
-          <div className="p-4 border-t border-border bg-foreground flex justify-center">
-            <form onSubmit={handleSendChat} className="flex gap-2 w-full max-w-4xl">
+          <div className="p-3.5 md:p-4 border-t border-border bg-foreground shrink-0">
+            <form onSubmit={handleSendChat} className="flex gap-2 w-full items-center">
               <input
+                ref={inputRef}
                 type="text"
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Ask about Vanessa's projects, research, or experience..."
+                maxLength={MAX_INPUT_LENGTH}
+                placeholder="Tanya soal proyek, riset, pengalaman, atau kontak Vanessa..."
                 className="flex-1 bg-background border border-border rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary text-text-primary font-medium transition-colors"
-                disabled={isChatLoading}
+                disabled={isBusy}
               />
               <button
                 type="submit"
-                disabled={!chatInput.trim() || isChatLoading}
-                className="cursor-pointer bg-primary hover:bg-accent text-white p-3 rounded-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+                disabled={!chatInput.trim() || isBusy}
+                aria-label="Kirim pesan"
+                className="cursor-pointer bg-primary hover:bg-accent text-white p-3 rounded-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shrink-0"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path
@@ -530,6 +730,11 @@ export default function Contact() {
                 </svg>
               </button>
             </form>
+            {chatInput.length > 750 && (
+              <p className="text-[11px] font-medium text-text-secondary text-right mt-1.5">
+                {chatInput.length} / {MAX_INPUT_LENGTH}
+              </p>
+            )}
           </div>
         </div>
       </div>
